@@ -1,0 +1,37 @@
+DATA:
+  TRAIN_DATASET_NAME: SSv2
+  TRAIN_DATASET_PATH: <PATH_TO_SSv2_DATASET>/train_dataset_flow_aligned.json
+  VAL_DATASET_NAME: SSv2
+  VAL_DATASET_PATH: <PATH_TO_SSv2_DATASET>/val_dataset_flow_aligned.json
+  TEST_DATASET_NAME: SSv2
+  TEST_DATASET_PATH: <PATH_TO_SSv2_DATASET>/val_dataset_flow_aligned.json
+  LABELS_PATH: <PATH_TO_SSv2_DATASET>/something-something-v2-labels.json
+  TOTAL_ACTIONS:
+    ACTION: 174
+  SAMPLER:
+    FRAME_UNIFORM: true
+    NUM_FRAMES: 16
+  DATASET_TYPE: video_flow_object-detection
+  VIDEOS_PATH: <PATH_TO_SSv2_DATASET>/dataset.hdf5
+  FLOW_PATH: <PATH_TO_SSv2_DATASET>/flow_dataset.hdf5
+  EXPERIMENT_PATH: experiments/ssv2/karmma_t
+
+TRAIN:
+  LR_SCHEDULER:
+    MAX_LEARNING_RATE: 0.0005
+  WEIGHT_DECAY: 0.05
+  CLIP_VALUE: 1.0
+  DATA_LOADER:
+    BATCH_SIZE: 32
+
+TEACHER_CONFIG:
+  ENCODERS:
+    VIDEO:
+      SIZE: Swin-B
+      CHECKPOINT: models/pre-trained/swin_base_patch244_window877_kinetics400_22k.pth
+    FLOW:
+      SIZE: Swin-B
+      CHECKPOINT: models/pre-trained/swin_base_patch244_window877_kinetics400_22k.pth
+    OBJECT-DETECTION:
+      SIZE: STLT-12
+      CHECKPOINT: models/pre-trained/action_genome_detect_stlt.pth

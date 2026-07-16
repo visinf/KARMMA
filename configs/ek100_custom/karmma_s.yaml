@@ -1,0 +1,26 @@
+DATA:
+  TRAIN_DATASET_NAME: EK100
+  TRAIN_DATASET_PATH: data/ek100_splits/custom_train.csv
+  VAL_DATASET_NAME: EK100
+  VAL_DATASET_PATH: data/ek100_splits/custom_validation.csv
+  TEST_DATASET_NAME: EK100
+  TEST_DATASET_PATH: data/ek100_splits/validation.csv
+  TOTAL_ACTIONS:
+    NOUN: 300
+    VERB: 97
+  VIDEOS_PATH: <PATH_TO_EK100_DATASET>/dataset.hdf5
+  AUDIO_PATH: <PATH_TO_EK100_DATASET>/audio_dataset.hdf5
+  FLOW_PATH: <PATH_TO_EK100_DATASET>/flow_dataset.hdf5
+  EXPERIMENT_PATH: experiments/ek100_custom/karmma_s
+
+STUDENT_CONFIG:
+  TEACHER_PATH: experiments/ek100_custom/karmma_t
+  ENCODERS:
+    VIDEO:
+      SIZE: Swin-T
+      CHECKPOINT: models/pre-trained/swin_tiny_patch244_window877_kinetics400_1k.pth
+    FLOW:
+      SIZE: Swin-T
+      CHECKPOINT: models/pre-trained/swin_tiny_patch244_window877_kinetics400_1k.pth
+    AUDIO:
+      SIZE: AST-T

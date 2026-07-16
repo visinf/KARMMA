@@ -1,0 +1,15 @@
+# Main dependencies used by KARMMA.
+# Tested with Python 3.9 and CUDA 12.1. If you need a different CUDA or CPU
+# build, install the matching PyTorch stack from https://pytorch.org first.
+torch==2.1.1
+torchvision==0.16.1
+torchaudio==2.1.1
+pytorch-lightning==2.2.1
+
+einops==0.7.0
+h5py==3.10.0
+numpy==1.26.4
+pillow==10.2.0
+tensorboard==2.16.0
+timm==0.9.12
+yacs==0.1.8
